@@ -1,0 +1,93 @@
+@font-face {
+  font-family: "Skyblock Pixel";
+  src: url("/fonts/press-start-2p-latin.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.panel {
+  --pixel-font: "Skyblock Pixel", monospace;
+  display: grid;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  color: #d3d9ce;
+  background-color: #191e19;
+  background-image:
+    linear-gradient(#ffffff06 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 2px solid #4a5545;
+  box-shadow: 4px 4px 0 #303a2d, inset 0 4px 0 #78936a;
+}
+
+.eyebrow,
+.heading,
+.cta {
+  font-family: var(--pixel-font);
+}
+
+.eyebrow {
+  color: #b2c6a6;
+  font-size: 0.625rem;
+  line-height: 1.8;
+}
+
+.heading {
+  margin-block: 0.75rem;
+  color: #f0f2e9;
+  font-size: clamp(1rem, 3.5vw, 2rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-shadow: 3px 3px 0 #080b08;
+}
+
+.cta {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0.75rem;
+  border: 2px solid #151c13;
+  background-color: #819d72;
+  color: #11180e;
+  box-shadow: inset 2px 2px 0 #b4c5a8, inset -2px -2px 0 #536b48,
+    0 4px 0 #080b08;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+.cta span[aria-hidden] {
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+}
+
+@media (hover: hover) {
+  .cta:hover {
+    background-color: #a2b993;
+  }
+}
+
+.cta:focus-visible {
+  outline: 2px solid #f0f2e9;
+  outline-offset: 4px;
+}
+
+.cta:active {
+  background-color: #728d65;
+  box-shadow: inset 2px 2px 0 #465b3e, inset -2px -2px 0 #a6ba99;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta:active {
+    transform: translateY(3px);
+  }
+}
+
+@media (min-width: 48rem) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

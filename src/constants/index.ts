@@ -1,5 +1,8 @@
 // /constants/index.ts
 
+export const SKYBLOCK_PORTFOLIO_URL =
+  "https://manav-dhamecha-skyblock.vercel.app";
+
 export const PORTFOLIO_TABS = ["projects", "certificates"] as const;
 export type PortfolioTab = (typeof PORTFOLIO_TABS)[number];
 

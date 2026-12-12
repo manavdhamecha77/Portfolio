@@ -2,6 +2,7 @@
 
 import Hero from "../components/Hero";
 import Portfolio from "../components/Portfolio";
+import SkyblockPortfolio from "../components/SkyblockPortfolio";
 import Achievements from "../components/Achievements";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
@@ -18,6 +19,7 @@ export default function Home() {
       <About />
       <Skills />
       <Portfolio />
+      <SkyblockPortfolio />
       <Achievements />
       <Contact />
       <Footer />
