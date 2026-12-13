@@ -16,6 +16,7 @@ export default function Navbar() {
     { label: "Skills", href: "#skills" },
     { label: "Portfolio", href: "#portfolio" },
     { label: "Achievements", href: "#achievements" },
+    { label: "Publications", href: "#publications" },
     { label: "Contact", href: "#contact" },
   ] as const;
 
@@ -76,7 +77,7 @@ export default function Navbar() {
           Manav
         </a>
 
-        <ul className="hidden md:flex gap-10 text-[11px] uppercase tracking-[0.25em] text-white/70 font-mono font-bold">
+        <ul className="hidden md:flex gap-5 lg:gap-10 text-[11px] uppercase tracking-[0.25em] text-white/70 font-mono font-bold">
           {NAV_ITEMS.map((item, index) => (
             <li
               key={item.label}

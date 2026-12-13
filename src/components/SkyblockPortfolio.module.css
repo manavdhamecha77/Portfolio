@@ -12,14 +12,12 @@
   align-items: center;
   gap: 1.5rem 2rem;
   padding: clamp(1rem, 4vw, 2.5rem);
-  color: #d3d9ce;
-  background-color: #191e19;
-  background-image:
-    linear-gradient(#ffffff06 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff06 1px, transparent 1px);
-  background-size: 16px 16px;
-  border: 2px solid #4a5545;
-  box-shadow: 4px 4px 0 #303a2d, inset 0 4px 0 #78936a;
+  color: rgb(255 255 255 / 60%);
+  background-color: rgb(0 0 0 / 40%);
+  border: 1px solid rgb(0 191 255 / 30%);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 50px rgb(0 191 255 / 15%);
 }
 
 .eyebrow,
@@ -29,18 +27,17 @@
 }
 
 .eyebrow {
-  color: #b2c6a6;
+  color: #00bfff;
   font-size: 0.625rem;
   line-height: 1.8;
 }
 
 .heading {
   margin-block: 0.75rem;
-  color: #f0f2e9;
+  color: #fff;
   font-size: clamp(1rem, 3.5vw, 2rem);
   line-height: 1.5;
   overflow-wrap: anywhere;
-  text-shadow: 3px 3px 0 #080b08;
 }
 
 .cta {
@@ -49,12 +46,11 @@
   align-items: center;
   gap: 0.65rem;
   min-height: 48px;
-  padding: 0.75rem;
-  border: 2px solid #151c13;
-  background-color: #819d72;
-  color: #11180e;
-  box-shadow: inset 2px 2px 0 #b4c5a8, inset -2px -2px 0 #536b48,
-    0 4px 0 #080b08;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  background-color: #00bfff;
+  color: #000;
+  box-shadow: 0 0 28px rgb(0 191 255 / 40%);
   font-size: 0.6875rem;
   line-height: 1.5;
 }
@@ -66,23 +62,32 @@
 
 @media (hover: hover) {
   .cta:hover {
-    background-color: #a2b993;
+    box-shadow: 0 0 40px rgb(0 191 255 / 60%);
   }
 }
 
 .cta:focus-visible {
-  outline: 2px solid #f0f2e9;
+  outline: 2px solid #00bfff;
   outline-offset: 4px;
 }
 
 .cta:active {
-  background-color: #728d65;
-  box-shadow: inset 2px 2px 0 #465b3e, inset -2px -2px 0 #a6ba99;
+  box-shadow: 0 0 16px rgb(0 191 255 / 40%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .cta {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  @media (hover: hover) {
+    .cta:hover {
+      transform: translateY(-2px);
+    }
+  }
+
   .cta:active {
-    transform: translateY(3px);
+    transform: translateY(1px);
   }
 }
 

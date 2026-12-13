@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useMemo } from "react";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
+import { SKYBLOCK_PORTFOLIO_URL } from "@/constants";
 import TextType from "./ui/TextType";
 
 // Lazy-load sphere so it never blocks initial paint
@@ -84,11 +85,11 @@ export default function Hero() {
       <div className="w-full max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center justify-between gap-12 relative z-10">
 
         {/* ── LEFT: Text content ── */}
-        <div className="flex-1 tracking-tight">
+        <div className="w-full min-w-0 flex-1 tracking-tight">
           {/* Main Title with Glitch Effect */}
           <h1
             ref={(el) => { contentRef.current[0] = el; }}
-            className="group text-5xl sm:text-7xl md:text-8xl font-black font-mono uppercase tracking-tighter text-white mb-2 leading-[0.9] relative cursor-default"
+            className="group text-[clamp(2rem,12vw,3rem)] sm:text-7xl md:text-8xl font-black font-mono uppercase tracking-tighter text-white mb-2 leading-[0.9] relative cursor-default"
             style={{ opacity: mounted ? undefined : 0 }}
           >
             <span className="relative inline-block">
@@ -133,11 +134,11 @@ export default function Hero() {
           </h2>
 
           {/* Buttons */}
-          <div className="mt-14 flex flex-row justify-center lg:justify-start gap-3 sm:gap-6 flex-nowrap">
+          <div className="mt-14 flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4">
             <a
               ref={(el) => { buttonsRef.current[0] = el; }}
               href="#portfolio"
-              className="group relative px-8 py-3 rounded-full bg-[#00bfff] text-black text-xs sm:text-sm font-bold uppercase tracking-[0.2em] shadow-[0_0_28px_rgba(0,191,255,0.35)] transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,191,255,0.6)] hover:scale-[1.04] overflow-hidden"
+              className="group relative inline-flex min-h-12 items-center px-5 sm:px-8 py-3 rounded-full bg-[#00bfff] text-black text-xs sm:text-sm font-bold uppercase tracking-[0.2em] shadow-[0_0_28px_rgba(0,191,255,0.35)] transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,191,255,0.6)] hover:scale-[1.04] overflow-hidden"
               style={{ opacity: mounted ? undefined : 0 }}
             >
               <span className="relative z-10">View Work</span>
@@ -147,10 +148,22 @@ export default function Hero() {
             <a
               ref={(el) => { buttonsRef.current[1] = el; }}
               href="#contact"
-              className="group relative px-8 py-3 rounded-full border border-white/30 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.2em] backdrop-blur-sm transition-all duration-300 hover:border-[#00bfff] hover:text-[#00bfff] hover:shadow-[0_0_20px_rgba(0,191,255,0.3)] hover:scale-[1.04]"
+              className="relative inline-flex min-h-12 items-center px-5 sm:px-8 py-3 rounded-full border border-white/30 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.2em] backdrop-blur-sm transition-all duration-300 hover:border-[#00bfff] hover:text-[#00bfff] hover:shadow-[0_0_20px_rgba(0,191,255,0.3)] hover:scale-[1.04]"
               style={{ opacity: mounted ? undefined : 0 }}
             >
               Contact
+            </a>
+
+            <a
+              ref={(el) => { buttonsRef.current[2] = el; }}
+              href={SKYBLOCK_PORTFOLIO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative inline-flex min-h-12 items-center px-5 sm:px-8 py-3 rounded-full border border-[#00bfff]/50 text-[#00bfff] text-xs sm:text-sm font-bold uppercase tracking-[0.2em] backdrop-blur-sm transition-all duration-300 hover:border-[#00bfff] hover:shadow-[0_0_20px_rgba(0,191,255,0.3)] hover:scale-[1.04]"
+              style={{ opacity: mounted ? undefined : 0 }}
+            >
+              Skyblock Portfolio
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         </div>

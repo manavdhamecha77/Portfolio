@@ -27,7 +27,7 @@ const socialLinks = [
     ),
   },
   {
-    name: "Download CV",
+    name: "Resume",
     url: "https://drive.google.com/drive/folders/1iZPAb3Itz5T5GCV39QASs-qNMw4yEQVa?usp=sharing",
     download: true,
     icon: (

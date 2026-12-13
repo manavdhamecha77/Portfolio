@@ -25,7 +25,7 @@ export default function SkyblockPortfolio() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Enter World <span aria-hidden="true">↗</span>
+          Enter World 
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </div>

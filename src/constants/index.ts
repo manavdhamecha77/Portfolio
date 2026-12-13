@@ -6,9 +6,6 @@ export const SKYBLOCK_PORTFOLIO_URL =
 export const PORTFOLIO_TABS = ["projects", "certificates"] as const;
 export type PortfolioTab = (typeof PORTFOLIO_TABS)[number];
 
-export const ABOUT_TABS = ["Experience", "Education"] as const;
-export type AboutTab = (typeof ABOUT_TABS)[number];
-
 export const SKILLS = [
   { name: "TypeScript", logo: "/skills/typescript.svg"},
   { name: "JavaScript", logo: "/skills/javascript.svg"},
@@ -81,6 +78,31 @@ export const CERTIFICATES = [
 
 export const PROJECTS = [
   {
+    title: "SeatLock",
+    desc: "Cinema seat booking with atomic holds to prevent double bookings.",
+    image: "/projects/seatlock.png",
+    live: "",
+    repo: "https://github.com/manavdhamecha77/SeatLock",
+    tech: ["Go", "Redis", "HTML", "CSS", "Mutexes", "Atomic Operations"],
+  },
+  {
+    title: "Orbit",
+    desc: "Offline Android chatbot with local LLM, OCR, and speech recognition.",
+    image: "/projects/orbit.png",
+    imageFit: "contain",
+    live: "",
+    repo: "https://github.com/manavdhamecha77/Orbit",
+    tech: ["Flutter", "Android", "llama.cpp", "GGUF", "Tesseract", "Vosk"],
+  },
+  {
+    title: "Minecraft Portfolio",
+    desc: "Interactive 3D portfolio set on a Minecraft-inspired floating island.",
+    image: "/projects/minecraft-portfolio.png",
+    live: SKYBLOCK_PORTFOLIO_URL,
+    repo: "https://github.com/manavdhamecha77/Minecraft-Portfolio",
+    tech: ["JavaScript", "WebGL", "HTML", "CSS", "GLSL", "Pointer Lock API"],
+  },
+  {
     title: "Prometheus",
     desc: "AI-powered intelligence platform for smart energy grid management.",
     image: "/projects/prometheus.png",
@@ -140,6 +162,23 @@ export const PROJECTS = [
 
 export const EXPERIENCE = [
   {
+    title: "Resarch Intern",
+    company: "Gujarat Traffic Intelligence & Road Safety Platform (G-TRISP)",
+    logo: "/logos/svnit.png",
+    type: "Internship",
+    location: null,
+    period: {
+      start: "Apr 2026",
+      end: "Jul 2026",
+    },
+    bullets: [
+      "Fine-tuned BMD-45 YOLOv12 models on HPC/SLURM for a custom 7-class Indian traffic surveillance taxonomy.",
+      "Improved recall by 65.7% and mAP@50:95 by 47.2% over baseline on an unseen test set, with automated false-positive and false-negative analysis.",
+      "Built a model-assisted, semi-automated annotation pipeline to reduce dataset labeling and verification time.",
+    ],
+    tech: ["Python", "YOLOv12", "RT-DETR", "OpenCV", "CVAT", "HPC/SLURM"],
+  },
+  {
     title: "Software Engineer Intern",
     company: "Fastrac",
     logo: "/logos/fastrac.svg", 
@@ -197,6 +236,30 @@ export const EDUCATION = [
     },
     grade: "Percentage: 95%",
     board: "CBSE",
+  },
+] as const;
+
+export const PUBLICATIONS = [
+  {
+    title: "Investigating Temporal Motion Features for Pose-to-Text Indian Sign Language Translation",
+    authors: "Manav Dhamecha, Praveen Kumar Chandaliya, Pruthwik Mishra",
+    venue: "arXiv preprint",
+    year: 2026,
+    url: "https://arxiv.org/abs/2609.12993",
+  },
+  {
+    title: "Team Horizon at BHASHA Task 1: Multilingual IndicGEC with Transformer-based Grammatical Error Correction Models",
+    authors: "Manav Dhamecha, Sunil Jaat, Gaurav Damor, Pruthwik Mishra",
+    venue: "BHASHA Workshop · ACL Anthology",
+    year: 2025,
+    url: "https://aclanthology.org/2025.bhasha-1.14/",
+  },
+  {
+    title: "Team Horizon at BHASHA Task 2: Fine-tuning Multilingual Transformers for Indic Word Grouping",
+    authors: "Manav Dhamecha, Gaurav Damor, Sunil Jaat, Pruthwik Mishra",
+    venue: "BHASHA Workshop · ACL Anthology",
+    year: 2025,
+    url: "https://aclanthology.org/2025.bhasha-1.18/",
   },
 ] as const;
 

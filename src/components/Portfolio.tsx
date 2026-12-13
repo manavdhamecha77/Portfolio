@@ -102,17 +102,19 @@ const ProjectCard = memo(function ProjectCard({
         hidden ? "hidden sm:block" : ""
       }`}
     >
-      <div className="relative h-40 mb-4 rounded-lg overflow-hidden bg-white/5 border border-[#00bfff]/10">
-        <Image
-          src={p.image}
-          alt={p.title}
-          fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
-          loading="lazy"
-          quality={75}
-        />
-      </div>
+      {p.image && (
+        <div className="relative h-40 mb-4 rounded-lg overflow-hidden bg-white/5 border border-[#00bfff]/10">
+          <Image
+            src={p.image}
+            alt={p.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className={`${"imageFit" in p && p.imageFit === "contain" ? "object-contain p-3" : "object-cover"} transition-transform duration-500 group-hover:scale-110`}
+            loading="lazy"
+            quality={75}
+          />
+        </div>
+      )}
 
       <h3 className="text-lg sm:text-xl font-bold font-mono uppercase tracking-tight text-white">
         {p.title}

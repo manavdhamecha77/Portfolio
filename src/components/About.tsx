@@ -1,46 +1,19 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 
-import { ABOUT_TABS, type AboutTab, EDUCATION, EXPERIENCE } from "@/constants";
+import { EDUCATION, EXPERIENCE } from "@/constants";
 
 export default function About() {
-  const [activeTab, setActiveTab] = useState<AboutTab>("Experience");
-
   return (
-    <section
-      id="about"
-      className="px-6 sm:px-10 py-14"
-    >
-      <div className="max-w-3xl mx-auto text-center">
-        <h2 className="text-5xl sm:text-6xl md:text-7xl font-black font-mono uppercase tracking-tighter text-white">
-          About Me
+    <div id="about" className="scroll-mt-20">
+      <section
+        id="experience"
+        aria-labelledby="experience-heading"
+        className="scroll-mt-20 px-6 py-14 sm:px-10"
+      >
+        <h2 id="experience-heading" className="text-center text-[clamp(2rem,11vw,3rem)] font-black font-mono uppercase tracking-tighter text-white sm:text-6xl md:text-7xl">
+          Experience
         </h2>
-        <p className="mt-6 text-sm sm:text-base md:text-lg text-white/60 leading-relaxed font-mono tracking-wide max-w-2xl mx-auto">
-          My journey through experience and education that shaped who I am today.
-        </p>
-      </div>
-
-      <div className="mt-12 flex justify-center px-4">
-        <div className="inline-flex rounded-full border border-[#00bfff]/30 backdrop-blur-sm p-1 w-full max-w-2xl">
-          {ABOUT_TABS.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`flex-1 px-3 sm:px-6 py-2 sm:py-3 rounded-full text-[10px] sm:text-xs md:text-sm font-bold font-mono uppercase tracking-[0.2em] transition-all duration-300 ${activeTab === tab
-                ? "bg-[#00bfff] text-black shadow-[0_0_28px_rgba(0,191,255,0.4)]"
-                : "text-white/70 hover:text-white"
-                }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-16 max-w-4xl mx-auto">
-        {activeTab === "Experience" && (
+        <div className="mx-auto mt-12 max-w-4xl">
           <div className="flex flex-col gap-8">
             {EXPERIENCE.map((exp, i) => (
               <div key={i} className="relative">
@@ -65,10 +38,10 @@ export default function About() {
 
                     <p className="mt-2 text-xs sm:text-sm text-white/60 tracking-wide flex flex-wrap sm:flex-nowrap sm:items-center font-mono">
                       <span className="flex gap-2">
-                        {exp.company} • {exp.type} • {exp.location}
+                        {[exp.company, exp.type, exp.location].filter(Boolean).join(" • ")}
                       </span>
 
-                      <span className="w-full sm:w-auto sm:ml-auto text-left block mt-1 sm:mt-0 text-[#00bfff]">
+                      <span className="w-full sm:w-auto sm:ml-auto sm:shrink-0 text-left block mt-1 sm:mt-0 text-[#00bfff]">
                         {exp.period.start} – {exp.period.end}
                       </span>
                     </p>
@@ -100,9 +73,18 @@ export default function About() {
               </div>
             ))}
           </div>
-        )}
+        </div>
+      </section>
 
-        {activeTab === "Education" && (
+      <section
+        id="education"
+        aria-labelledby="education-heading"
+        className="scroll-mt-20 px-6 py-14 sm:px-10"
+      >
+        <h2 id="education-heading" className="text-center text-[clamp(2rem,11vw,3rem)] font-black font-mono uppercase tracking-tighter text-white sm:text-6xl md:text-7xl">
+          Education
+        </h2>
+        <div className="mx-auto mt-12 max-w-4xl">
           <div className="flex flex-col gap-6">
             {EDUCATION.map((edu, i) => (
               <div key={i} className="relative">
@@ -152,8 +134,8 @@ export default function About() {
               </div>
             ))}
           </div>
-        )}
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   );
 }
