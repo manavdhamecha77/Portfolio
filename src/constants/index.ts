@@ -162,7 +162,7 @@ export const PROJECTS = [
 
 export const EXPERIENCE = [
   {
-    title: "Resarch Intern",
+    title: "Research Intern",
     company: "Gujarat Traffic Intelligence & Road Safety Platform (G-TRISP)",
     logo: "/logos/svnit.png",
     type: "Internship",
@@ -179,7 +179,7 @@ export const EXPERIENCE = [
     tech: ["Python", "YOLOv12", "RT-DETR", "OpenCV", "CVAT", "HPC/SLURM"],
   },
   {
-    title: "Software Engineer Intern",
+    title: "Software Developer Intern",
     company: "Fastrac",
     logo: "/logos/fastrac.svg", 
     type: "Internship",
@@ -273,16 +273,6 @@ export const ACHIEVEMENTS = [
     title: "Echelon 2026 Winner",
     desc: "Winner of Echelon 2026, a national 24-hour hackathon organized by ISEA & ACM at NIT Surat, competing against 40+ teams.",
     image: "/achievements/echelon.jpeg",
-  },
-  {
-    title: "AACL-IJCNLP 2025 (Grammatical Error Correction)",
-    desc: "Co-authored a research paper on Multilingual Grammatical Error Correction in Indic languages at AACL-IJCNLP 2025, IIT Bombay.",
-    image: "/achievements/gec.png",
-  },
-  {
-    title: "AACL-IJCNLP 2025 (Word Grouping)",
-    desc: "Co-authored a research paper on Hindi Word Grouping for Indic NLP at AACL-IJCNLP 2025, IIT Bombay.",
-    image: "/achievements/wg.png",
   },
   {
     title: "Genesis 2026 Winner",
